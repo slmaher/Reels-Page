@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    @apply h-full overflow-hidden;
+  }
+  
+  #root {
+    @apply h-full;
+  }
+}
+
+@layer components {
+  .reel-container {
+    @apply relative w-full h-full bg-black;
+  }
+  
+  .video-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent;
+  }
+  
+  .transcription-overlay {
+    @apply absolute bottom-20 left-4 right-4 bg-black/70 backdrop-blur-sm rounded-lg p-4 text-white;
+  }
+  
+  .creator-info {
+    @apply absolute bottom-4 left-4 flex items-center space-x-3 text-white z-10;
+  }
+  
+  .interaction-buttons {
+    @apply absolute right-4 bottom-20 flex flex-col space-y-4 z-10;
+  }
+  
+  .btn-primary {
+    @apply bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-all duration-200 rounded-full p-3 text-white shadow-lg;
+  }
+  
+  .btn-secondary {
+    @apply bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-200 rounded-full p-2 text-white shadow-lg;
+  }
+  
+  /* Enhanced animations */
+  .fade-in {
+    @apply animate-pulse;
+  }
+  
+  .slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+  
+  .bounce-in {
+    animation: bounceIn 0.6s ease-out;
+  }
+  
+  .scale-in {
+    animation: scaleIn 0.4s ease-out;
+  }
+  
+  .glow-effect {
+    animation: glow 2s ease-in-out infinite alternate;
+  
+  
+  
+      transform: scale(1.05);
+    }
+   
+  }
+  
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+    }
+    to {
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+    }
+  }
+  
+  /* Video player enhancements */
+  .video-player-container {
+    @apply relative w-full h-full overflow-hidden;
+  }
+  
+  .video-iframe {
+    @apply w-full h-full border-0;
+  }
+  
+  /* Learning progress indicator */
+  .progress-ring {
+    @apply transform -rotate-90;
+  }
+  
+  .progress-ring-circle {
+    @apply transition-all duration-300 ease-in-out;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+  }
+  
+  /* Interactive elements */
+  .interactive-card {
+    @apply transform transition-all duration-300 hover:scale-105 hover:shadow-2xl;
+  }
+  
+  .floating-action {
+    /* Add your custom styles here if needed */
+  }
+  /* Micro-learning enhancements */
+  .learning-badge {
+    /* Add your custom styles here if needed */
+  }
+
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 0px;
+}
+
+/* Swiper custom styles */
+.swiper-pagination-bullet {
+  background: rgba(255,255,255,0.5);
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border-radius: 50%;
+  margin: 0 4px;
+
+}
+
+.swiper-pagination-bullet-active {
+  background: #fff;
+}
+
+.swiper-pagination {
+  position: absolute !important;
+  z-index: 50 !important;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: 100%;
+  pointer-events: auto;
+}
+
+/* PWA specific styles */
+

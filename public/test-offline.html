@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline Test - Educational Reels</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #000;
+            color: white;
+            text-align: center;
+        }
+        .test-container {
+            padding: 2rem;
+            max-width: 600px;
+        }
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 1px solid #333;
+            border-radius: 0.5rem;
+        }
+        .status {
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            margin: 0.5rem 0;
+        }
+        .status.online { background-color: #10b981; }
+        .status.offline { background-color: #ef4444; }
+        .status.cached { background-color: #6366f1; }
+        button {
+            background-color: #6366f1;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0.5rem;
+        }
+        button:hover {
+            background-color: #4f46e5;
+        }
+        .log {
+            background-color: #1f2937;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: left;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔧 Service Worker Offline Test</h1>
+        
+        <div class="test-section">
+            <h3>Network Status</h3>
+            <div id="networkStatus" class="status">Checking...</div>
+            <button onclick="checkNetwork()">Check Network</button>
+            <button onclick="toggleOffline()">Toggle Offline</button>
+        </div>
+
+        <div class="test-section">
+            <h3>Service Worker Status</h3>
+            <div id="swStatus" class="status">Checking...</div>
+            <button onclick="checkSW()">Check SW</button>
+            <button onclick="unregisterSW()">Unregister SW</button>
+        </div>
+
+        <div class="test-section">
+            <h3>Cache Test</h3>
+            <button onclick="testCache()">Test Cache</button>
+            <button onclick="clearCache()">Clear Cache</button>
+        </div>
+
+        <div class="test-section">
+            <h3>Console Log</h3>
+            <div id="log" class="log"></div>
+            <button onclick="clearLog()">Clear Log</button>
+        </div>
+    </div>
+
+    <script>
+        function log(message) {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `[${timestamp}] ${message}\n`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(message);
+        }
+
+        function checkNetwork() {
+            const status = navigator.onLine ? 'online' : 'offline';
+            const statusDiv = document.getElementById('networkStatus');
+            statusDiv.textContent = `Status: ${status.toUpperCase()}`;
+            statusDiv.className = `status ${status}`;
+            log(`Network status: ${status}`);
+        }
+
+        function toggleOffline() {
+            // This is a development tool - in real scenarios, you'd use DevTools
+            log('Use DevTools Network tab to simulate offline mode');
+        }
+
+        async function checkSW() {
+            try {
+                if ('serviceWorker' in navigator) {
+                    const registration = await navigator.serviceWorker.getRegistration();
+                    const statusDiv = document.getElementById('swStatus');
+                    
+                    if (registration) {
+                        let status = 'Unknown';
+                        if (registration.installing) status = 'Installing';
+                        else if (registration.waiting) status = 'Waiting';
+                        else if (registration.active) status = 'Active';
+                        
+                        statusDiv.textContent = `Status: ${status}`;
+                        statusDiv.className = 'status cached';
+                        log(`Service Worker status: ${status}`);
+                    } else {
+                        statusDiv.textContent = 'Status: Not Registered';
+                        statusDiv.className = 'status offline';
+                        log('Service Worker not registered');
+                    }
+                } else {
+                    log('Service Worker not supported');
+                }
+            } catch (error) {
+                log(`Error checking SW: ${error.message}`);
+            }
+        }
+
+        async function unregisterSW() {
+            try {
+                if ('serviceWorker' in navigator) {
+                    const registrations = await navigator.serviceWorker.getRegistrations();
+                    for (let registration of registrations) {
+                        await registration.unregister();
+                        log('Service Worker unregistered');
+                    }
+                    checkSW();
+                }
+            } catch (error) {
+                log(`Error unregistering SW: ${error.message}`);
+            }
+        }
+
+        async function testCache() {
+            try {
+                const cacheNames = await caches.keys();
+                log(`Found ${cacheNames.length} caches: ${cacheNames.join(', ')}`);
+                
+                for (let cacheName of cacheNames) {
+                    const cache = await caches.open(cacheName);
+                    const keys = await cache.keys();
+                    log(`Cache '${cacheName}' has ${keys.length} items`);
+                }
+            } catch (error) {
+                log(`Error testing cache: ${error.message}`);
+            }
+        }
+
+        async function clearCache() {
+            try {
+                const cacheNames = await caches.keys();
+                for (let cacheName of cacheNames) {
+                    await caches.delete(cacheName);
+                    log(`Cache '${cacheName}' cleared`);
+                }
+            } catch (error) {
+                log(`Error clearing cache: ${error.message}`);
+            }
+        }
+
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            log('Offline test page loaded');
+            checkNetwork();
+            checkSW();
+            
+            // Listen for network changes
+            window.addEventListener('online', () => {
+                log('Network: Online');
+                checkNetwork();
+            });
+            
+            window.addEventListener('offline', () => {
+                log('Network: Offline');
+                checkNetwork();
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+

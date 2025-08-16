@@ -1,0 +1,11 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" fill="#6366f1"/>
+  <circle cx="256" cy="256" r="120" fill="white"/>
+  <polygon points="200,180 200,332 340,256" fill="#6366f1"/>
+  <text x="256" y="420" font-family="Arial, sans-serif" font-size="48" font-weight="bold" text-anchor="middle" fill="white">ER</text>
+</svg>
+
+
+
+
+
